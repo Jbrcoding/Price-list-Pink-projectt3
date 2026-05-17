@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Pink Project Price List - Enchanted Botanical</title>
+
+  <!-- FONT -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family:'Poppins', sans-serif;
+      /* Gradasi Mewah: Warm Cream, Pearl, Ivory & Soft Satin Gold */
+      background: linear-gradient(-45deg, #f9f6f0, #f0eae1, #f4eee1, #faf8f5);
+      background-size:400% 400%;
+      animation:bgMove 15s ease infinite;
+      padding:60px 20px;
+      color:#1a3322; /* Hijau Botol Tua / Deep Forest Green */
+      overflow-x:hidden;
+      position:relative;
+    }
+
+    /* DEKORASI RANTING DAN DAUN STATIS DI SUDUT LAYAR */
+    body::before {
+      content: '';
+      position: fixed;
+      top: -20px;
+      left: -20px;
+      width: 350px;
+      height: 350px;
+      /* Siluet ranting daun botanical yang anggun */
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M10,10 Q30,40 70,30 Q50,60 20,40 Z' fill='%23c4a46b' opacity='0.15'/%3E%3Cpath d='M30,15 Q50,5 60,25 Q40,35 30,15 Z' fill='%232a4734' opacity='0.12'/%3E%3Cpath d='M15,35 Q5,20 25,10 Q35,30 15,35 Z' fill='%23c4a46b' opacity='0.15'/%3E%3C/svg%3E") no-repeat;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    body::after {
+      content: '';
+      position: fixed;
+      bottom: -20px;
+      right: -20px;
+      width: 400px;
+      height: 400px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M90,90 Q70,60 30,70 Q50,40 80,60 Z' fill='%23c4a46b' opacity='0.15'/%3E%3Cpath d='M70,85 Q50,95 40,75 Q60,65 70,85 Z' fill='%232a4734' opacity='0.1'/%3E%3C/svg%3E") no-repeat;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* ANIMASI HUJAN KELOPAK BUNGA PUTIH/ALAMI */
+    .bg-flowers {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .flower-petal {
+      position: absolute;
+      /* Kelopak bunga melati/mawar putih natural */
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20,35 C20,35 12,25 7,18 C2,10 7,3 15,5 C18,6 19,9 20,11 C21,9 22,6 25,5 C33,3 38,10 33,18 C28,25 20,35 20,35 Z' fill='%23fcfaf2'/%3E%3Ccircle cx='20' cy='12' r='2' fill='%23f4e2bb'/%3E%3C/svg%3E") no-repeat;
+      background-size: contain;
+      animation: fall linear infinite;
+      /* Bayangan natural dedaunan */
+      filter: drop-shadow(0px 5px 8px rgba(42, 71, 52, 0.08));
+    }
+
+    /* Variasi Jatuhnya Kelopak Bunga */
+    .flower-petal:nth-child(1) { left: 5%; width: 45px; height: 45px; animation-duration: 9s; animation-delay: 0s; opacity: 0.95; }
+    .flower-petal:nth-child(2) { left: 14%; width: 28px; height: 28px; animation-duration: 13s; animation-delay: 2.5s; opacity: 0.75; }
+    .flower-petal:nth-child(3) { left: 24%; width: 52px; height: 52px; animation-duration: 8s; animation-delay: 1s; opacity: 0.95; }
+    .flower-petal:nth-child(4) { left: 34%; width: 32px; height: 32px; animation-duration: 15s; animation-delay: 4s; opacity: 0.8; }
+    .flower-petal:nth-child(5) { left: 44%; width: 44px; height: 44px; animation-duration: 11s; animation-delay: 0.2s; opacity: 0.9; }
+    .flower-petal:nth-child(6) { left: 54%; width: 26px; height: 26px; animation-duration: 14s; animation-delay: 3.5s; opacity: 0.75; }
+    .flower-petal:nth-child(7) { left: 64%; width: 50px; height: 50px; animation-duration: 10s; animation-delay: 1.8s; opacity: 0.95; }
+    .flower-petal:nth-child(8) { left: 74%; width: 36px; height: 36px; animation-duration: 12s; animation-delay: 5s; opacity: 0.85; }
+    .flower-petal:nth-child(9) { left: 84%; width: 55px; height: 55px; animation-duration: 8.5s; animation-delay: 0.8s; opacity: 0.95; }
+    .flower-petal:nth-child(10) { left: 94%; width: 30px; height: 30px; animation-duration: 16s; animation-delay: 2s; opacity: 0.8; }
+    .flower-petal:nth-child(11) { left: 19%; width: 42px; height: 42px; animation-duration: 10.5s; animation-delay: 3s; opacity: 0.9; }
+    .flower-petal:nth-child(12) { left: 49%; width: 48px; height: 48px; animation-duration: 9.5s; animation-delay: 6s; opacity: 0.95; }
+    .flower-petal:nth-child(13) { left: 79%; width: 30px; height: 30px; animation-duration: 12.5s; animation-delay: 1.2s; opacity: 0.8; }
+
+    @keyframes fall {
+      0% { top: -12%; transform: translateX(0) rotate(0deg) scale(0.8); }
+      50% { transform: translateX(60px) rotate(180deg) scale(1.1); }
+      100% { top: 112%; transform: translateX(-30px) rotate(360deg) scale(0.85); }
+    }
+
+    @keyframes bgMove{
+      0%{ background-position:0% 50%; }
+      50%{ background-position:100% 50%; }
+      100%{ background-position:0% 50%; }
+    }
+
+    .container{
+      max-width:1200px;
+      margin:auto;
+      position: relative;
+    }
+
+    /* HEADER */
+    .header{
+      text-align:center;
+      margin-bottom:70px;
+      animation:fadeDown 1.2s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    @keyframes fadeDown{
+      from{ opacity:0; transform:translateY(-30px); }
+      to{ opacity:1; transform:translateY(0); }
+    }
+
+    .header h1{
+      font-family:'Montserrat', sans-serif;
+      font-size:56px;
+      font-weight:800;
+      letter-spacing:7px;
+      margin-bottom:10px;
+      position: relative;
+      display: inline-block;
+      /* Kilau Gradasi Emas Klasik ke Hijau Botol */
+      background: linear-gradient(to right, #1a3322 20%, #c4a46b 40%, #c4a46b 60%, #1a3322 80%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: textShimmer 4s linear infinite;
+    }
+
+    @keyframes textShimmer {
+      to { background-position: 200% center; }
+    }
+
+    .header p{
+      font-size:13px;
+      font-weight: 600;
+      color:#85948a;
+      letter-spacing:4px;
+      text-transform: uppercase;
+      opacity:0.9;
+      animation:fadeText 2s ease;
+    }
+
+    @keyframes fadeText{
+      from{ opacity:0; }
+      to{ opacity:0.9; }
+    }
+
+    /* TITLE SECTION */
+    .section-title{
+      margin:80px 0 40px;
+      text-align:center;
+      animation:fadeUp 1s ease;
+    }
+
+    .section-title h2{
+      display:inline-block;
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter:blur(15px);
+      -webkit-backdrop-filter:blur(15px);
+      color:#2a4734;
+      padding:12px 45px;
+      border-radius:50px;
+      font-size:18px;
+      font-weight:700;
+      letter-spacing:3px;
+      border:1px solid rgba(196, 164, 107, 0.3);
+      box-shadow: 0 10px 25px rgba(42, 71, 52, 0.03);
+    }
+
+    /* GRID */
+    .pricing-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(270px,1fr));
+      gap:30px;
+    }
+
+    /* CARD DESIGN (BOTANICAL GLASSMORPHISM) */
+    .card{
+      background: rgba(255, 255, 255, 0.6);
+      border-radius: 24px;
+      padding: 40px 30px;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      position:relative;
+      overflow:hidden;
+      animation: fadeUp 1s ease, cardFloat 6s ease-in-out infinite;
+      box-shadow: 0 15px 35px rgba(42, 71, 52, 0.02);
+      transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Aksen Siluet Bunga Di Dalam Card */
+    .card::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      right: -10px;
+      width: 110px;
+      height: 110px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20,35 C20,35 12,25 7,18 C2,10 7,3 15,5 C18,6 19,9 20,11 C21,9 22,6 25,5 C33,3 38,10 33,18 C28,25 20,35 20,35 Z' fill='%23c4a46b' opacity='0.12'/%3E%3C/svg%3E") no-repeat;
+      transition: transform 0.8s ease;
+    }
+
+    .card:hover::after {
+      transform: rotate(45deg) scale(1.3);
+    }
+
+    .pricing-grid .card:nth-child(2n) {
+      animation-delay: 0.5s, 1s;
+      animation-name: fadeUp, cardFloatAlternative;
+    }
+    .pricing-grid .card:nth-child(3n) {
+      animation-delay: 0.2s, 1.5s;
+    }
+
+    @keyframes cardFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    @keyframes cardFloatAlternative {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+
+    @keyframes fadeUp{
+      from{ opacity:0; transform:translateY(40px); }
+      to{ opacity:1; transform:translateY(0); }
+    }
+
+    .card:hover{
+      background: linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(247,244,237,0.9) 100%);
+      border: 1px solid rgba(196, 164, 107, 0.4);
+      /* Efek Pendaran Emas Lembut */
+      box-shadow: 0 20px 40px rgba(196, 164, 107, 0.12);
+    }
+
+    .paket{
+      text-align:center;
+      margin-bottom:35px;
+    }
+
+    .paket h3{
+      font-family:'Montserrat', sans-serif;
+      font-size:24px;
+      font-weight:700;
+      color:#1a3322;
+      margin-bottom:20px;
+      letter-spacing: 0.5px;
+    }
+
+    /* BADGE HARGA (HIJAU BOTOL LUXURY) */
+    .price{
+      display:inline-block;
+      background:#2a4734;
+      color:#ffffff;
+      padding:10px 32px;
+      border-radius:50px;
+      font-size:26px;
+      font-weight:800;
+      letter-spacing: 0.5px;
+      box-shadow: 0 8px 20px rgba(42, 71, 52, 0.2);
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover .price {
+      transform: scale(1.05);
+      background: #1e3325;
+    }
+
+    /* LIST ITEMS */
+    .list{
+      list-style:none;
+      margin-top:20px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .list li{
+      padding:14px 0;
+      border-bottom:1px solid rgba(42, 71, 52, 0.06);
+      font-size:15px;
+      font-weight: 500;
+      display:flex;
+      align-items:center;
+      gap:12px;
+      line-height:1.4;
+      color:#3d5245;
+      transition: all 0.3s ease;
+    }
+
+    .list li:hover{
+      transform:translateX(6px);
+      color:#c4a46b; /* Berubah jadi Emas saat di-hover */
+    }
+
+    .list li:last-child{
+      border-bottom:none;
+    }
+
+    /* ICON CHECKLIST NATURAL */
+    .check{
+      color:#2a4734;
+      font-size:12px;
+      font-weight:bold;
+      background: rgba(42, 71, 52, 0.06);
+      width: 26px;
+      height: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50px;
+      flex-shrink: 0;
+      transition: transform 0.5s ease;
+    }
+
+    .card:hover .check {
+      transform: rotate(360deg);
+      background: rgba(196, 164, 107, 0.15);
+      color: #b08f54;
+    }
+
+    /* NOTE CONTAINER */
+    .note{
+      margin-top:80px;
+      background:rgba(255, 255, 255, 0.5);
+      backdrop-filter:blur(20px);
+      -webkit-backdrop-filter:blur(20px);
+      padding:40px;
+      border-radius:24px;
+      border:1px solid rgba(196, 164, 107, 0.25);
+      box-shadow:0 15px 35px rgba(42, 71, 52, 0.01);
+    }
+
+    .note h3{
+      color:#1a3322;
+      margin-bottom:20px;
+      font-size:22px;
+      font-family:'Montserrat', sans-serif;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .note p{
+      margin:14px 0;
+      font-size:15px;
+      line-height:1.6;
+      color:#445c4d;
+      font-weight: 500;
+    }
+
+    /* RESPONSIVE DESIGN */
+    @media(max-width:768px){
+      body{ padding: 40px 15px; }
+      body::before, body::after { width: 200px; height: 200px; }
+      .flower-petal:nth-child(3n) { display: none; }
+      .card, .pricing-grid .card:nth-child(2n) { animation: fadeUp 1s ease; }
+      .header{ margin-bottom: 40px; }
+      .header h1{ font-size:36px; letter-spacing: 3px; }
+      .header p{ font-size: 11px; }
+      .section-title{ margin: 50px 0 25px; }
+      .section-title h2{ font-size:15px; padding: 10px 30px; letter-spacing: 2px; }
+      .card{ padding: 35px 25px; }
+      .paket h3{ font-size:20px; }
+      .price{ font-size:22px; padding: 8px 25px; }
+      .list li { font-size: 14px; }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- LAYER HUJAN KELOPAK BUNGA BOTANICAL ALAMI (BUKAN WARNA PINK & TANPA LOVE) -->
+  <div class="bg-flowers">
+    <div class="flower-petal"></div>
+    <div class="flower-petal"></div>
+    <div class="flower-petal"></div>
+    <div class="flower-petal"></div>
+    <div class="flower-petal"></div>
+    <div class="flower-petal"></div>
+    <div class="flower-petal"></div>
+    <div class="flower-petal"></div>
+    <div class="flower-petal"></div>
+    <div class="flower-petal"></div>
+    <div class="flower-petal"></div>
+    <div class="flower-petal"></div>
+    <div class="flower-petal"></div>
+  </div>
+
+  <div class="container">
+
+    <!-- HEADER -->
+    <div class="header">
+      <h1>PINK PROJECT</h1>
+      <p>Price List Package Collections</p>
+    </div>
+
+    <!-- 1 HARI ACARA -->
+    <div class="section-title">
+      <h2>1 HARI ACARA</h2>
+    </div>
+
+    <div class="pricing-grid">
+      <div class="card">
+        <div class="paket">
+          <h3>PAKET 1</h3>
+          <div class="price">1.200k</div>
+        </div>
+        <ul class="list">
+          <li><span class="check">✓</span> 1 Hari Acara</li>
+          <li><span class="check">✓</span> Foto Tanpa Batas</li>
+          <li><span class="check">✓</span> 80 foto cetak</li>
+          <li><span class="check">✓</span> 2 Album Standar</li>
+          <li><span class="check">✓</span> Semua File di Google Drive</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="paket">
+          <h3>PAKET 2</h3>
+          <div class="price">1.800k</div>
+        </div>
+        <ul class="list">
+          <li><span class="check">✓</span> 1 Hari Acara</li>
+          <li><span class="check">✓</span> Foto Tanpa Batas</li>
+          <li><span class="check">✓</span> 80 foto cetak</li>
+          <li><span class="check">✓</span> 2 Album Standar</li>
+          <li><span class="check">✓</span> 1 Video Dokumentasi</li>
+          <li><span class="check">✓</span> fd 16gb (Semua File)</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="paket">
+          <h3>PAKET 3</h3>
+          <div class="price">2.400k</div>
+        </div>
+        <ul class="list">
+          <li><span class="check">✓</span> 1 Hari Acara</li>
+          <li><span class="check">✓</span> Foto Tanpa Batas</li>
+          <li><span class="check">✓</span> 80 foto cetak</li>
+          <li><span class="check">✓</span> 2 Album Standar</li>
+          <li><span class="check">✓</span> 1 Video Dokumentasi</li>
+          <li><span class="check">✓</span> 1-3 Menit Video Cinematic</li>
+          <li><span class="check">✓</span> fd 16gb (Semua File)</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="paket">
+          <h3>PAKET 4</h3>
+          <div class="price">3.000k</div>
+        </div>
+        <ul class="list">
+          <li><span class="check">✓</span> 1 Hari Acara</li>
+          <li><span class="check">✓</span> Foto Tanpa Batas</li>
+          <li><span class="check">✓</span> 100 foto cetak</li>
+          <li><span class="check">✓</span> 2 Album Standar</li>
+          <li><span class="check">✓</span> 1 Video Dokumentasi</li>
+          <li><span class="check">✓</span> 1-3 Menit Video Cinematic</li>
+          <li><span class="check">✓</span> Foto Scan Barcode</li>
+          <li><span class="check">✓</span> fd 16gb (Semua File)</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 2 HARI ACARA -->
+    <div class="section-title">
+      <h2>2 HARI ACARA</h2>
+    </div>
+
+    <div class="pricing-grid">
+      <div class="card">
+        <div class="paket">
+          <h3>PAKET 1</h3>
+          <div class="price">1.800k</div>
+        </div>
+        <ul class="list">
+          <li><span class="check">✓</span> 2 Hari acara</li>
+          <li><span class="check">✓</span> Akad Hantaran-Resepsi</li>
+          <li><span class="check">✓</span> Foto Tanpa Batas</li>
+          <li><span class="check">✓</span> 120 foto cetak</li>
+          <li><span class="check">✓</span> 3 Album Standar</li>
+          <li><span class="check">✓</span> Semua File di Google drive</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="paket">
+          <h3>PAKET 2</h3>
+          <div class="price">2.800k</div>
+        </div>
+        <ul class="list">
+          <li><span class="check">✓</span> 2 Hari acara</li>
+          <li><span class="check">✓</span> Akad Hantaran-Resepsi</li>
+          <li><span class="check">✓</span> Foto Tanpa Batas</li>
+          <li><span class="check">✓</span> 120 foto cetak</li>
+          <li><span class="check">✓</span> 3 Album Standar</li>
+          <li><span class="check">✓</span> 2 Video Dokumentasi</li>
+          <li><span class="check">✓</span> fd 16gb (Semua File)</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="paket">
+          <h3>PAKET 3</h3>
+          <div class="price">3.400k</div>
+        </div>
+        <ul class="list">
+          <li><span class="check">✓</span> 2 Hari acara</li>
+          <li><span class="check">✓</span> Foto Tanpa Batas</li>
+          <li><span class="check">✓</span> 120 foto cetak</li>
+          <li><span class="check">✓</span> 3 Album Standar</li>
+          <li><span class="check">✓</span> 2 Video Dokumentasi</li>
+          <li><span class="check">✓</span> 1-3 Menit Cinematic Akad</li>
+          <li><span class="check">✓</span> fd 16gb (Semua File)</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="paket">
+          <h3>PAKET 4</h3>
+          <div class="price">4.000k</div>
+        </div>
+        <ul class="list">
+          <li><span class="check">✓</span> 2 Hari acara</li>
+          <li><span class="check">✓</span> Foto Tanpa Batas</li>
+          <li><span class="check">✓</span> 150 foto cetak</li>
+          <li><span class="check">✓</span> 3 Album Standar</li>
+          <li><span class="check">✓</span> 2 Video Dokumentasi</li>
+          <li><span class="check">✓</span> 1-3 Menit Cinematic Akad-Resepsi</li>
+          <li><span class="check">✓</span> Foto Scan Barcode</li>
+          <li><span class="check">✓</span> fd 16gb (Semua File)</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- NOTE -->
+    <div class="note">
+      <h3>Note</h3>
+      <p>• Harga Hanya Berlaku Untuk Wilayah Amuntai</p>
+      <p>• Untuk Booking Tanggal Wajib Dp Minimal 300k</p>
+      <p>• Cancel = No Refund</p>
+    </div>
+
+  </div>
+
+</body>
+</html>
